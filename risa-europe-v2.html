@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理紗のヨーロッパ旅行</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400;500;600&family=Cutive+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6f0;--paper:#f7f2ea;--ink:#2c2520;--ink-light:#6b6058;--ink-faint:#a89e94;--rose:#c4907a;--rose-light:#e8c4b4;--sky:#7ba3be;--sky-light:#b4cdd9;--train:#6a8f7a;--train-light:#b4d4c0;--gold:#c4a66a;--gold-light:#e8d9b4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Serif JP',serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='4' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:48px 24px 80px}
+.header{text-align:center;margin-bottom:52px;animation:softIn 1s ease both}
+.header-deco{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
+.header-deco .line{width:60px;height:1px;background:var(--rose-light)}
+.header-deco .diamond{width:6px;height:6px;background:var(--rose);transform:rotate(45deg)}
+.header .eyebrow{font-family:'Cutive Mono',monospace;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,8vw,64px);font-weight:300;font-style:italic;color:var(--ink);line-height:1.1;letter-spacing:-1px}
+.header .jp-title{font-family:'Noto Serif JP',serif;font-size:clamp(14px,3vw,18px);font-weight:200;color:var(--ink-light);margin-top:8px;letter-spacing:6px}
+.header .date-range{font-family:'Cutive Mono',monospace;font-size:13px;color:var(--ink-faint);margin-top:20px}
+.love-msg{text-align:center;margin:0 auto 48px;max-width:520px;animation:softIn 1.2s ease .1s both}
+.love-msg p{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,3.5vw,20px);font-weight:300;font-style:italic;color:var(--ink-light);line-height:1.8}
+.love-msg .kr{font-family:'Noto Serif JP',serif;font-size:clamp(13px,2.5vw,15px);font-weight:200;color:var(--rose);margin-top:8px;letter-spacing:1px}
+.stats{display:flex;justify-content:center;gap:48px;margin:36px 0 48px;flex-wrap:wrap;animation:softIn 1s ease .15s both}
+.stat-item{text-align:center;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:-24px;top:8px;bottom:8px;width:1px;background:var(--rose-light)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--ink);line-height:1}
+.stat-unit{font-size:11px;font-weight:300;color:var(--ink-faint);letter-spacing:2px;margin-top:6px}
+.map-section{background:var(--paper);border:1px solid rgba(196,144,122,.2);border-radius:20px;padding:32px 16px 24px;margin-bottom:56px;position:relative;overflow:hidden;animation:softIn 1s ease .3s both}
+.map-section::before{content:'';position:absolute;inset:8px;border:1px solid rgba(196,144,122,.08);border-radius:14px;pointer-events:none}
+.map-label{font-family:'Cutive Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-faint);text-align:center;margin-bottom:12px}
+.map-container{width:100%;margin:0 auto}
+.map-container svg{width:100%;height:auto;display:block}
+.map-legend{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-family:'Cutive Mono',monospace;font-size:10px;color:var(--ink-faint)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.timeline-section{position:relative}
+.timeline-section::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,var(--rose-light) 0px,var(--rose-light) 4px,transparent 4px,transparent 8px)}
+.day-block{position:relative;padding-left:56px;margin-bottom:40px;animation:softIn .7s ease both}
+.day-block:nth-child(1){animation-delay:.4s}.day-block:nth-child(2){animation-delay:.5s}.day-block:nth-child(3){animation-delay:.6s}.day-block:nth-child(4){animation-delay:.7s}.day-block:nth-child(5){animation-delay:.8s}.day-block:nth-child(6){animation-delay:.9s}.day-block:nth-child(7){animation-delay:1s}.day-block:nth-child(8){animation-delay:1.1s}.day-block:nth-child(9){animation-delay:1.2s}.day-block:nth-child(10){animation-delay:1.3s}
+.day-marker{position:absolute;left:10px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--cream);border:2px solid var(--rose-light);display:flex;align-items:center;justify-content:center}
+.day-marker .dot{width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.day-marker.flight-marker{border-color:var(--sky-light)}.day-marker.flight-marker .dot{background:var(--sky)}
+.day-marker.train-marker{border-color:var(--train-light)}.day-marker.train-marker .dot{background:var(--train)}
+.day-marker.stay-marker{border-color:var(--gold-light)}.day-marker.stay-marker .dot{background:var(--gold)}
+.day-date-label{font-family:'Cutive Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--ink-faint);margin-bottom:12px}
+.day-date-label strong{color:var(--ink-light);font-weight:normal}
+.card{background:#fff;border:1px solid rgba(196,144,122,.15);border-radius:16px;padding:24px;margin-bottom:12px;position:relative;transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(44,37,32,.06)}
+.card-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Cutive Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.card-tag.flight{background:rgba(123,163,190,.1);color:var(--sky)}
+.card-tag.train{background:rgba(106,143,122,.1);color:var(--train)}
+.card-tag.stay{background:rgba(196,166,106,.1);color:var(--gold)}
+.card-tag.arrive{background:rgba(196,144,122,.1);color:var(--rose)}
+.card-tag-icon{font-size:13px}
+.card-code{font-family:'Cutive Mono',monospace;font-size:11px;color:var(--ink-faint);position:absolute;top:24px;right:24px}
+.card-route{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.card-city{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,4.5vw,28px);font-weight:400;color:var(--ink);white-space:nowrap}
+.card-arrow{flex:1;min-width:40px;display:flex;align-items:center}
+.card-arrow .al{flex:1;height:1px;background:var(--rose-light)}
+.card-arrow svg{color:var(--rose);flex-shrink:0}
+.card-times{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.card-time-val{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,5vw,34px);font-weight:400;color:var(--ink);line-height:1}
+.card-time-val sup{font-size:12px;color:var(--ink-faint);font-family:'Cutive Mono',monospace}
+.card-time-sub{font-size:11px;color:var(--ink-faint);margin-top:4px;font-weight:300}
+.card-duration{font-family:'Cutive Mono',monospace;font-size:11px;color:var(--ink-faint);background:var(--paper);padding:6px 14px;border-radius:20px;align-self:center;white-space:nowrap}
+.card-meta{margin-top:14px;padding-top:14px;border-top:1px solid rgba(196,144,122,.1);font-family:'Cutive Mono',monospace;font-size:11px;color:var(--ink-faint);display:flex;gap:16px;flex-wrap:wrap}
+.card-note{margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--rose);line-height:1.5}
+.stay-card{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.stay-city-name{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,5vw,30px);font-weight:400;color:var(--ink)}
+.stay-info{font-size:13px;color:var(--ink-light);font-weight:300;margin-top:4px}
+.stay-note{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--rose);margin-top:6px}
+.stay-flag{font-size:36px;line-height:1;opacity:.8}
+.interlude{text-align:center;padding:24px 20px;margin:-20px 0 20px;animation:softIn 1s ease both}
+.interlude p{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,3vw,18px);font-style:italic;font-weight:300;color:var(--ink-faint);line-height:1.7}
+.quote-section{text-align:center;margin:48px 0 40px;padding:32px 24px;animation:softIn 1s ease 1.4s both}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,4vw,24px);font-weight:300;font-style:italic;color:var(--ink-light);line-height:1.6}
+.quote-jp{font-family:'Noto Serif JP',serif;font-size:clamp(13px,2.5vw,15px);font-weight:200;color:var(--ink-faint);margin-top:12px;letter-spacing:2px}
+.love-letter{text-align:center;margin:20px 0 48px;padding:40px 24px;background:var(--paper);border:1px solid rgba(196,144,122,.15);border-radius:20px;position:relative;animation:softIn 1s ease 1.5s both}
+.love-letter::before{content:'';position:absolute;inset:8px;border:1px solid rgba(196,144,122,.06);border-radius:14px;pointer-events:none}
+.love-letter .ll-to{font-family:'Cutive Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+.love-letter .ll-body{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,3.5vw,22px);font-weight:300;font-style:italic;color:var(--ink);line-height:1.8}
+.love-letter .ll-jp{font-family:'Noto Serif JP',serif;font-size:clamp(14px,3vw,17px);font-weight:200;color:var(--ink-light);margin-top:16px;line-height:2;letter-spacing:1px}
+.love-letter .ll-sign{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--rose);margin-top:24px;font-style:italic}
+.love-letter .ll-heart{font-size:24px;color:var(--rose);margin-top:12px;display:inline-block;animation:pulse 2s ease infinite}
+.footer{text-align:center;padding-top:32px;border-top:1px solid rgba(196,144,122,.15);animation:softIn 1s ease 1.6s both}
+.footer-text{font-family:'Cutive Mono',monospace;font-size:10px;color:var(--ink-faint);letter-spacing:1px;line-height:2}
+.footer .heart{display:inline-block;color:var(--rose);animation:pulse 2s ease infinite}
+@keyframes softIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media(max-width:600px){.page{padding:32px 16px 60px}.stats{gap:28px}.stat-item+.stat-item::before{left:-14px}.timeline-section::before{left:16px}.day-block{padding-left:48px}.day-marker{left:6px;width:20px;height:20px}.card{padding:18px}.card-code{position:static;margin-bottom:8px;display:inline-block}.map-section{padding:20px 10px 16px}.love-letter{padding:28px 16px}}
+@media(max-width:380px){.card-city{font-size:18px}.card-time-val{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="header-deco"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="eyebrow">Travel Itinerary 2026</div>
+    <h1>Risa's Europe</h1>
+    <div class="jp-title">理紗のヨーロッパ旅行</div>
+    <div class="date-range">2026.03.04 — 2026.03.16</div>
+  </header>
+
+  <div class="love-msg">
+    <p>Across oceans and time zones,<br>every mile brings you closer to new wonders.</p>
+    <div class="kr">どこにいても、君を想ってる。</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num">12</div><div class="stat-unit">日　間</div></div>
+    <div class="stat-item"><div class="stat-num">7</div><div class="stat-unit">都　市</div></div>
+    <div class="stat-item"><div class="stat-num">9,400</div><div class="stat-unit">km の距離</div></div>
+    <div class="stat-item"><div class="stat-num">&infin;</div><div class="stat-unit">想い</div></div>
+  </div>
+
+  <div class="map-section">
+    <div class="map-label">Our Distance, Connected</div>
+    <div class="map-container" id="mapBox"></div>
+    <div class="map-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div>フライト</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--train)"></div>ユーロスター</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>滞在</div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+
+    <div class="day-block"><div class="day-marker flight-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月4日（水）</strong> — 旅の始まり</div>
+      <div class="card">
+        <div class="card-tag flight"><span class="card-tag-icon">&#9992;</span> Cathay Pacific</div><div class="card-code">CX561</div>
+        <div class="card-route"><div class="card-city">大阪 KIX</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">香港 HKG</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">16:55</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">4h 30m</div><div class="card-time" style="text-align:right"><div class="card-time-val">21:25</div><div class="card-time-sub">到着 JST</div></div></div>
+        <div class="card-note">冒険の始まり。空の上から夕焼けが見えるかな。</div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker flight-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月5日（木）</strong> — ヨーロッパへ</div>
+      <div class="card">
+        <div class="card-tag flight"><span class="card-tag-icon">&#9992;</span> Cathay Pacific</div><div class="card-code">CX271</div>
+        <div class="card-route"><div class="card-city">香港 HKG</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">アムステルダム AMS</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">00:20</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">14h 10m</div><div class="card-time" style="text-align:right"><div class="card-time-val">14:30</div><div class="card-time-sub">到着 JST</div></div></div>
+        <div class="card-note">14時間のフライト。目を覚ましたら、もうヨーロッパ。</div>
+      </div>
+      <div class="card">
+        <div class="card-tag train"><span class="card-tag-icon">&#128644;</span> Eurostar Standard</div><div class="card-code">9133</div>
+        <div class="card-route"><div class="card-city">アムステルダム</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">ロンドン</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">18:40</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">4h 17m</div><div class="card-time" style="text-align:right"><div class="card-time-val">22:57</div><div class="card-time-sub">到着 JST</div></div></div>
+        <div class="card-meta"><span>Coach 5 &middot; Seat 22</span><span>PNR: 77Z4GG</span></div>
+        <div class="card-note">海の下をくぐって、ロンドンへ。</div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker stay-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月5〜7日</strong> — ロンドンの日々</div>
+      <div class="card"><div class="card-tag stay"><span class="card-tag-icon">&#127769;</span> 滞在</div>
+        <div class="stay-card"><div><div class="stay-city-name">ロンドン</div><div class="stay-info">約2日間の滞在</div><div class="stay-note">ビッグベン、テムズ川、紅茶の香り。</div></div><div class="stay-flag">&#127468;&#127463;</div></div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker train-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月8日（土）</strong> — ブリュッセルへ（現地3/7）</div>
+      <div class="card">
+        <div class="card-tag train"><span class="card-tag-icon">&#128644;</span> Eurostar Standard</div><div class="card-code">9140</div>
+        <div class="card-route"><div class="card-city">ロンドン</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">ブリュッセル</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">00:04</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">2h 01m</div><div class="card-time" style="text-align:right"><div class="card-time-val">02:05</div><div class="card-time-sub">到着 JST</div></div></div>
+        <div class="card-meta"><span>Coach 8 &middot; Seat 43</span><span>PNR: P7V43C</span></div>
+        <div class="card-note">チョコレートの街へ。ワッフルも忘れずに。</div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker stay-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月7日</strong> — ブリュッセル泊</div>
+      <div class="card"><div class="card-tag stay"><span class="card-tag-icon">&#127769;</span> 滞在</div>
+        <div class="stay-card"><div><div class="stay-city-name">ブリュッセル</div><div class="stay-info">1泊</div><div class="stay-note">グランプラスの夜景、きっと忘れられない。</div></div><div class="stay-flag">&#127463;&#127466;</div></div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker stay-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月8〜15日</strong> — オランダの休日</div>
+      <div class="card"><div class="card-tag stay"><span class="card-tag-icon">&#10024;</span> 滞在</div>
+        <div class="stay-card"><div><div class="stay-city-name">デン・ハーグ</div><div class="stay-info">オランダ &middot; 約7日間の滞在</div><div class="stay-note">北海の風、美術館、穏やかな時間。</div></div><div class="stay-flag">&#127475;&#127473;</div></div>
+      </div>
+    </div>
+
+    <div class="interlude"><p>— ヨーロッパでの日々が終わりに近づく —</p></div>
+
+    <div class="day-block"><div class="day-marker flight-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月15日（日）</strong> — 帰り道</div>
+      <div class="card">
+        <div class="card-tag flight"><span class="card-tag-icon">&#9992;</span> Cathay Pacific</div><div class="card-code">CX270</div>
+        <div class="card-route"><div class="card-city">アムステルダム AMS</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">香港 HKG</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">20:30</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">12h 00m</div><div class="card-time" style="text-align:right"><div class="card-time-val">08:30<sup>+1</sup></div><div class="card-time-sub">到着 JST (3/16)</div></div></div>
+        <div class="card-note">さよなら、ヨーロッパ。また会える日まで。</div>
+      </div>
+    </div>
+
+    <div class="day-block"><div class="day-marker flight-marker"><div class="dot"></div></div><div class="day-date-label"><strong>3月16日（月）</strong> — ただいま</div>
+      <div class="card">
+        <div class="card-tag flight"><span class="card-tag-icon">&#9992;</span> Cathay Pacific</div><div class="card-code">CX506</div>
+        <div class="card-route"><div class="card-city">香港 HKG</div><div class="card-arrow"><div class="al"></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="card-city">大阪 KIX</div></div>
+        <div class="card-times"><div class="card-time"><div class="card-time-val">11:45</div><div class="card-time-sub">出発 JST</div></div><div class="card-duration">3h 30m</div><div class="card-time" style="text-align:right"><div class="card-time-val">15:15</div><div class="card-time-sub">到着 JST</div></div></div>
+      </div>
+      <div class="card"><div class="card-tag arrive"><span class="card-tag-icon">&#127968;</span> 到着</div>
+        <div class="stay-card"><div><div class="stay-city-name">おかえり、大阪</div><div class="stay-info">全12日間の旅、お疲れ様。</div><div class="stay-note">たくさんの思い出を抱えて。</div></div><div class="stay-flag">&#127471;&#127477;</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quote-section">
+    <div class="header-deco"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+    <div class="quote-text">"The world is a book, and those who<br>do not travel read only one page."</div>
+    <div class="quote-jp">世界は一冊の本であり、旅をしない者は<br>その一ページしか読まない</div>
+  </div>
+
+  <div class="love-letter">
+    <div class="ll-to">A Letter for Risa</div>
+    <div class="ll-body">
+      You carry my heart with you<br>
+      through every city, every sunset,<br>
+      every train window and runway.
+    </div>
+    <div class="ll-jp">
+      どんなに遠くても、<br>
+      いつも理紗のことを想ってる。<br>
+      安全で、幸せな旅になりますように。<br>
+      사랑해, 理紗。
+    </div>
+    <div class="ll-sign">— J.</div>
+    <div class="ll-heart">&#9829;</div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">全ての時間は日本標準時（JST / UTC+9）で表示<br><span class="heart">&#9829;</span></div>
+  </div>
+</div>
+<script>
+(function(){
+var W=860,H=440;
+var el=document.getElementById('mapBox');
+function p(lon,lat){return[((lon+30)/180)*W,((70-lat)/80)*H]}
+function poly(cs){return cs.map(function(c,i){var xy=p(c[0],c[1]);return(i?'L':'M')+xy[0].toFixed(1)+' '+xy[1].toFixed(1)}).join(' ')+'Z'}
+function arc(a,b,bend){var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+bend;return'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}
+
+var L=[
+[[-22,64],[-20,66],[-16,66],[-14,65],[-14,64],[-18,63],[-22,63]],
+[[-6,50],[-5,52],[-4,53],[-3,55],[-4,57],[-5,58],[-6,58],[-7,57],[-6,56],[-5,55],[-5,53],[-6,51]],
+[[-10,51.5],[-8,52],[-6,53.5],[-7,55],[-10,54],[-10,52]],
+[[5,58],[6,62],[8,63],[10,64],[12,66],[14,68],[16,69],[20,69],[24,68],[26,66],[28,66],[30,68],[28,70],[22,70],[16,70],[12,68],[8,66],[5,63],[4,60]],
+[[-9,43],[-8,44],[-4,48],[-2,48],[0,49],[2,51],[3,52],[5,53],[6,54],[8,55],[10,55],[12,54],[14,54],[16,52],[18,54],[20,54],[22,52],[24,50],[24,48],[22,46],[20,44],[18,42],[16,40],[14,38],[12,38],[10,40],[8,44],[6,46],[4,48],[2,47],[0,44],[-2,42],[-4,40],[-6,38],[-8,37],[-10,38],[-10,40],[-8,42]],
+[[8,44],[10,44],[12,44],[14,42],[15,41],[16,40],[16,38],[15,37.5],[14,38],[12,38],[10,40]],
+[[13,37],[15,38],[16,38],[15,37],[13,36.5]],
+[[20,44],[22,44],[24,42],[26,42],[28,44],[30,42],[28,40],[26,38],[24,36],[22,36],[20,38],[18,40],[18,42]],
+[[26,42],[28,42],[30,42],[32,42],[34,42],[36,38],[38,38],[40,38],[42,40],[44,40],[44,38],[42,36],[40,36],[38,36],[36,36],[34,36],[32,36],[30,36],[28,38],[26,40]],
+[[24,50],[26,52],[28,54],[30,56],[32,58],[34,60],[36,62],[38,64],[40,66],[44,66],[48,66],[52,66],[56,64],[60,62],[64,60],[66,58],[68,56],[70,54],[72,52],[70,50],[68,48],[66,46],[64,44],[62,42],[60,40],[56,42],[52,44],[48,46],[44,48],[40,50],[36,52],[32,54],[28,54],[26,52]],
+[[70,54],[74,56],[78,58],[82,60],[86,62],[90,64],[94,66],[98,68],[102,68],[106,66],[110,64],[114,62],[118,60],[122,58],[126,56],[130,54],[134,52],[136,50],[138,48],[140,46],[142,44],[140,42],[136,44],[132,46],[128,48],[124,50],[120,52],[116,54],[112,56],[108,58],[104,58],[100,56],[96,54],[92,52],[88,50],[84,48],[80,48],[76,50],[72,52]],
+[[36,36],[38,34],[40,32],[42,30],[44,28],[46,26],[48,24],[50,24],[52,24],[54,26],[56,26],[56,24],[54,22],[52,20],[50,16],[48,14],[46,14],[44,16],[42,18],[40,20],[38,22],[36,24],[34,28],[34,32],[36,34]],
+[[-16,12],[-14,14],[-12,16],[-10,20],[-8,28],[-6,32],[-4,34],[-2,36],[0,36],[4,38],[8,38],[10,36],[12,34],[14,32],[16,30],[20,32],[24,32],[28,32],[32,32],[34,30],[36,28],[38,24],[40,18],[42,14],[44,12],[46,10],[48,8],[50,8],[48,6],[44,4],[40,4],[36,6],[32,8],[28,6],[24,4],[20,4],[16,8],[12,6],[8,4],[4,4],[0,6],[-4,4],[-8,4],[-12,6],[-16,8]],
+[[-16,8],[-16,4],[-14,0],[-12,-4],[-10,-8],[-8,-12],[-8,-16],[-10,-20],[-12,-24],[-14,-28],[-16,-30],[-18,-34],[18,-34],[20,-30],[26,-30],[30,-28],[34,-26],[36,-20],[40,-12],[42,-6],[44,0],[46,4],[48,6],[50,8]],
+[[52,44],[56,42],[60,42],[64,44],[66,46],[68,48],[70,50],[72,48],[74,46],[76,44],[78,42],[80,40],[78,38],[76,36],[74,34],[72,32],[70,30],[68,30],[66,32],[64,34],[62,36],[60,38],[58,40],[56,42]],
+[[68,30],[70,30],[72,28],[74,26],[76,24],[78,22],[80,20],[82,18],[80,14],[78,10],[76,8],[74,10],[72,14],[70,18],[68,22],[68,26]],
+[[80,10],[82,8],[80,6],[78,8]],
+[[92,24],[94,22],[96,20],[98,18],[100,16],[102,14],[104,12],[106,10],[106,14],[108,16],[108,20],[106,22],[104,22],[102,20],[100,18],[98,20],[96,22],[94,24]],
+[[76,40],[78,42],[80,44],[84,48],[88,50],[92,52],[96,54],[100,56],[104,58],[108,58],[112,56],[116,54],[120,52],[122,50],[124,48],[126,46],[128,44],[128,42],[126,40],[124,38],[122,36],[120,34],[118,32],[116,30],[114,28],[112,26],[110,22],[108,20],[106,22],[104,22],[102,24],[100,26],[98,28],[96,30],[94,32],[92,34],[90,36],[88,38],[86,38],[84,36],[82,34],[80,34],[78,36],[76,38]],
+[[126,34],[127,36],[128,38],[130,38],[130,36],[129,34],[128,33]],
+[[130,32],[132,34],[134,36],[136,36],[138,38],[140,40],[142,42],[144,44],[144,42],[142,40],[140,38],[138,36],[136,34],[134,32],[132,30]],
+[[140,42],[142,44],[144,44],[146,44],[146,42],[144,42],[142,42]],
+[[130,32],[132,34],[132,32],[130,30]],
+[[120,22],[122,24],[122,26],[120,26],[120,24]],
+[[118,8],[120,10],[122,14],[124,16],[124,14],[122,10],[120,8]],
+[[108,2],[112,4],[116,6],[118,6],[118,2],[114,0],[110,0]],
+[[96,6],[98,4],[104,2],[106,-2],[104,-4],[100,-2],[96,2]],
+[[106,-6],[110,-8],[114,-8],[116,-8],[114,-6],[110,-6]]
+];
+
+var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+s+='<defs><linearGradient id="lf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d4c9bb" stop-opacity="0.5"/><stop offset="100%" stop-color="#c8baa8" stop-opacity="0.35"/></linearGradient>';
+s+='<linearGradient id="og" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e8e0d4" stop-opacity="0.12"/><stop offset="100%" stop-color="#ddd4c6" stop-opacity="0.06"/></linearGradient>';
+s+='<radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c4907a" stop-opacity="0.5"/><stop offset="100%" stop-color="#c4907a" stop-opacity="0"/></radialGradient>';
+s+='<filter id="ls"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#2c2520" flood-opacity="0.05"/></filter>';
+s+='<filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+s+='<rect width="'+W+'" height="'+H+'" fill="url(#og)"/>';
+
+s+='<g opacity="0.06" stroke="#8a7e72" stroke-width="0.4" fill="none">';
+for(var lat=-10;lat<=70;lat+=10){var y=((70-lat)/80)*H;s+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';}
+for(var lon=-30;lon<=150;lon+=15){var x=((lon+30)/180)*W;s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/>';}
+s+='</g>';
+s+='<g font-family="Cutive Mono,monospace" font-size="7" fill="#a89e94" opacity="0.3">';
+[60,40,20,0].forEach(function(lat){var y=((70-lat)/80)*H;s+='<text x="6" y="'+(y-3)+'">'+lat+'\u00b0N</text>';});
+s+='</g>';
+
+s+='<g filter="url(#ls)">';
+L.forEach(function(coords){s+='<path d="'+poly(coords)+'" fill="url(#lf)" stroke="#b8a898" stroke-width="0.5" stroke-linejoin="round"/>';});
+s+='</g>';
+
+var osaka=p(135.5,34.7),hk=p(114.2,22.3),ams=p(4.9,52.4),lon=p(-0.1,51.5),bru=p(4.4,50.8),hague=p(4.3,52.1);
+
+s+='<g opacity="0.15" filter="url(#gl)">';
+s+='<path d="'+arc(osaka,hk,20)+'" stroke="#c4907a" stroke-width="6" fill="none"/>';
+s+='<path d="'+arc(hk,ams,-60)+'" stroke="#c4907a" stroke-width="6" fill="none"/>';
+s+='<line x1="'+ams[0]+'" y1="'+ams[1]+'" x2="'+lon[0]+'" y2="'+lon[1]+'" stroke="#6a8f7a" stroke-width="5"/>';
+s+='<line x1="'+lon[0]+'" y1="'+lon[1]+'" x2="'+bru[0]+'" y2="'+bru[1]+'" stroke="#6a8f7a" stroke-width="5"/>';
+s+='</g>';
+
+s+='<path d="'+arc(osaka,hk,20)+'" stroke="#c4907a" stroke-width="2" stroke-dasharray="8 5" fill="none" opacity="0.8"><animate attributeName="stroke-dashoffset" from="0" to="-800" dur="25s" repeatCount="indefinite"/></path>';
+s+='<path d="'+arc(hk,ams,-60)+'" stroke="#c4907a" stroke-width="2" stroke-dasharray="8 5" fill="none" opacity="0.8"><animate attributeName="stroke-dashoffset" from="0" to="-800" dur="35s" repeatCount="indefinite"/></path>';
+s+='<line x1="'+ams[0]+'" y1="'+ams[1]+'" x2="'+lon[0]+'" y2="'+lon[1]+'" stroke="#6a8f7a" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.75"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="12s" repeatCount="indefinite"/></line>';
+s+='<line x1="'+lon[0]+'" y1="'+lon[1]+'" x2="'+bru[0]+'" y2="'+bru[1]+'" stroke="#6a8f7a" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.75"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="12s" repeatCount="indefinite"/></line>';
+s+='<line x1="'+bru[0]+'" y1="'+bru[1]+'" x2="'+hague[0]+'" y2="'+hague[1]+'" stroke="#c4a66a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="12s" repeatCount="indefinite"/></line>';
+s+='<line x1="'+hague[0]+'" y1="'+hague[1]+'" x2="'+ams[0]+'" y2="'+ams[1]+'" stroke="#c4a66a" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/>';
+s+='<path d="'+arc(ams,hk,-50)+'" stroke="#c4907a" stroke-width="1" stroke-dasharray="6 6" fill="none" opacity="0.2"/>';
+s+='<path d="'+arc(hk,osaka,15)+'" stroke="#c4907a" stroke-width="1" stroke-dasharray="6 6" fill="none" opacity="0.2"/>';
+
+var cs=[
+{xy:osaka,n:'\u5927\u962a',e:'OSAKA',c:'#c4907a',m:true,lp:'top'},
+{xy:hk,n:'\u9999\u6e2f',e:'HONG KONG',c:'#c4907a',m:false,lp:'bottom'},
+{xy:ams,n:'\u30a2\u30e0\u30b9\u30c6\u30eb\u30c0\u30e0',e:'AMSTERDAM',c:'#c4907a',m:true,lp:'top'},
+{xy:lon,n:'\u30ed\u30f3\u30c9\u30f3',e:'LONDON',c:'#6a8f7a',m:true,lp:'left'},
+{xy:bru,n:'\u30d6\u30ea\u30e5\u30c3\u30bb\u30eb',e:'BRUSSELS',c:'#6a8f7a',m:true,lp:'bottom-right'},
+{xy:hague,n:'\u30c7\u30f3\u30fb\u30cf\u30fc\u30b0',e:'THE HAGUE',c:'#c4a66a',m:true,lp:'left'}
+];
+
+cs.forEach(function(c){
+var x=c.xy[0],y=c.xy[1],r=c.m?5:3.5,dur=(3+Math.random()*2).toFixed(1);
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*4)+'" fill="url(#cg)"/>';
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+2)+'" fill="none" stroke="'+c.c+'" stroke-width="0.6" opacity="0.3"><animate attributeName="r" values="'+(r+2)+';'+(r+10)+';'+(r+2)+'" dur="'+dur+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0;0.3" dur="'+dur+'s" repeatCount="indefinite"/></circle>';
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="'+c.c+'" stroke-width="1.5"/>';
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*.45)+'" fill="'+c.c+'"/>';
+var tx=x,ty=y,anc='middle';
+if(c.lp==='top'){ty=y-r-8}
+else if(c.lp==='bottom'){ty=y+r+16}
+else if(c.lp==='left'){tx=x-r-8;anc='end';ty=y+3}
+else if(c.lp==='bottom-right'){tx=x+r+8;anc='start';ty=y+4}
+s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-family="Noto Serif JP,Cutive Mono,monospace" font-size="'+(c.m?11:9.5)+'" fill="'+(c.m?c.c:'#6b6058')+'" font-weight="'+(c.m?'bold':'normal')+'" letter-spacing="0.5">'+c.n+'</text>';
+var ety=c.lp==='top'?ty-12:ty+12;
+s+='<text x="'+tx+'" y="'+ety+'" text-anchor="'+anc+'" font-family="Cutive Mono,monospace" font-size="7.5" fill="#a89e94" letter-spacing="1.5">'+c.e+'</text>';
+});
+
+s+='<g transform="translate(50,'+(H-50)+')" opacity="0.22"><circle r="22" fill="none" stroke="#8a7e72" stroke-width="0.5"/><circle r="16" fill="none" stroke="#8a7e72" stroke-width="0.3"/><line x1="0" y1="-20" x2="0" y2="20" stroke="#8a7e72" stroke-width="0.4"/><line x1="-20" y1="0" x2="20" y2="0" stroke="#8a7e72" stroke-width="0.4"/><polygon points="0,-20 -3,-12 0,-14 3,-12" fill="#8a7e72" opacity="0.6"/><text x="0" y="-26" text-anchor="middle" font-family="Cutive Mono,monospace" font-size="8" fill="#8a7e72">N</text></g>';
+s+='</svg>';
+el.innerHTML=s;
+})();
+</script>
+</body>
+</html>
